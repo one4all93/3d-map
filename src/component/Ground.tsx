@@ -3,12 +3,14 @@ import React from 'react';
 import { usePlane } from '@react-three/cannon';
 import { MeshStandardMaterial } from 'three';
 
+import { useGLTF } from '@react-three/drei';
+
 const Ground: React.FC = () => {
+  // 맵 모델 불러오기
+  const map = useGLTF('/model/map/cyberpunk_city/scene.gltf');
+
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-      <planeGeometry args={[100, 100]} />
-      <meshStandardMaterial color="lightgreen" />
-    </mesh>
+    <primitive object={map.scene} scale={5} />
   );
 };
 
