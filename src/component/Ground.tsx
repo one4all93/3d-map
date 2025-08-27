@@ -1,16 +1,22 @@
-// src/components/Ground.tsx
-import React from 'react';
 import { usePlane } from '@react-three/cannon';
-import { MeshStandardMaterial } from 'three';
+import * as THREE from 'three';
 
-import { useGLTF } from '@react-three/drei';
+const Ground = () => {
+    const [ref] = usePlane(() => ({
+        position: [0, 0, 0],
+        rotation: [-Math.PI / 2, 0, 0],
+        type: 'Static',
+    }));
 
-const Ground: React.FC = () => {
-  // 맵 모델 불러오기
-  const map = useGLTF('/model/map/cyberpunk_city/scene.gltf');
+    // const box = new THREE.Box3().setFromObject(scene);
+    // const size = new THREE.Vector3();
+    // box.getSize(size); // size.x, size.y, size.z가 맵 전체 크기
 
   return (
-    <primitive object={map.scene} scale={5} />
+        <mesh ref={ref} visible={false} receiveShadow>
+        <planeGeometry args={[100, 100]} />
+        {/* <meshStandardMaterial color="green" transparent opacity={0}/> */}
+        </mesh>
   );
 };
 
